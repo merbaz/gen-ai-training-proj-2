@@ -1,0 +1,24 @@
+[project]
+name = "stock-market-gemini-assistant"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Erbaz Kamran",email = "erbazkamran@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13,<4.0"
+dependencies = [
+    "fastapi[standard] (>=0.115.14,<0.116.0)",
+    "uvicorn[standard] (>=0.35.0,<0.36.0)",
+    "tiktoken (>=0.5.0)",
+    "genai (<2.1.0)",
+    "google-genai (>=1.24.0,<2.0.0)",
+    "python-dotenv (>=1.1.1,<2.0.0)"
+]
+
+[tool.poetry]
+package-mode = false
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

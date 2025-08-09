@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        width: 400px;
+        height: 500px;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .chat-container {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        margin: 10px;
+      }
+
+      .chat-header {
+        background: #4a90e2;
+        color: white;
+        padding: 15px;
+        text-align: center;
+        border-radius: 10px 10px 0 0;
+        font-weight: bold;
+      }
+
+      .chat-messages {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+        background: #f8f9fa;
+      }
+
+      .message {
+        margin-bottom: 15px;
+        padding: 10px 15px;
+        border-radius: 18px;
+        max-width: 80%;
+        word-wrap: break-word;
+        font-size: 14px;
+      }
+
+      .user-message {
+        background: #007bff;
+        color: white;
+        margin-left: auto;
+        border-bottom-right-radius: 5px;
+      }
+
+      .model-message {
+        background: #e9ecef;
+        color: #333;
+        margin-right: auto;
+        border-bottom-left-radius: 5px;
+      }
+
+      .chat-input-container {
+        padding: 15px;
+        background: white;
+        border-radius: 0 0 10px 10px;
+        border-top: 1px solid #dee2e6;
+      }
+
+      .chat-input {
+        display: flex;
+        gap: 10px;
+      }
+
+      #messageInput {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #ced4da;
+        border-radius: 20px;
+        outline: none;
+        font-size: 14px;
+      }
+
+      #messageInput:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+      }
+
+      #sendButton {
+        padding: 10px 20px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background-color 0.2s;
+      }
+
+      #sendButton:hover {
+        background: #0056b3;
+      }
+
+      #sendButton:disabled {
+        background: #6c757d;
+        cursor: not-allowed;
+      }
+
+      .typing-indicator {
+        color: #6c757d;
+        font-style: italic;
+        font-size: 12px;
+        text-align: center;
+        padding: 5px;
+        display: none;
+      }
+
+      /* Markdown styling for model messages */
+      .model-message h1,
+      .model-message h2,
+      .model-message h3,
+      .model-message h4,
+      .model-message h5,
+      .model-message h6 {
+        margin: 8px 0 4px 0;
+        color: #333;
+        font-weight: bold;
+      }
+
+      .model-message h1 {
+        font-size: 18px;
+      }
+      .model-message h2 {
+        font-size: 16px;
+      }
+      .model-message h3 {
+        font-size: 15px;
+      }
+      .model-message h4,
+      .model-message h5,
+      .model-message h6 {
+        font-size: 14px;
+      }
+
+      .model-message p {
+        margin: 4px 0;
+        line-height: 1.4;
+      }
+
+      .model-message ul,
+      .model-message ol {
+        margin: 4px 0;
+        padding-left: 20px;
+      }
+
+      .model-message li {
+        margin: 2px 0;
+      }
+
+      .model-message code {
+        background: rgba(0, 0, 0, 0.1);
+        padding: 2px 4px;
+        border-radius: 3px;
+        font-family: "Courier New", monospace;
+        font-size: 12px;
+      }
+
+      .model-message pre {
+        background: rgba(0, 0, 0, 0.05);
+        padding: 8px;
+        border-radius: 4px;
+        overflow-x: auto;
+        margin: 4px 0;
+      }
+
+      .model-message pre code {
+        background: none;
+        padding: 0;
+      }
+
+      .model-message blockquote {
+        border-left: 3px solid #007bff;
+        margin: 4px 0;
+        padding-left: 10px;
+        color: #666;
+        font-style: italic;
+      }
+
+      .model-message strong {
+        font-weight: bold;
+      }
+
+      .model-message em {
+        font-style: italic;
+      }
+
+      .model-message a {
+        color: #007bff;
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="chat-container">
+      <div class="chat-header">💬 Chat Room</div>
+      <div class="chat-messages" id="chatMessages">
+        <!-- Messages will be inserted here -->
+      </div>
+      <div class="typing-indicator" id="typingIndicator">
+        Model is typing...
+      </div>
+      <div class="chat-input-container">
+        <div class="chat-input">
+          <input
+            type="text"
+            id="messageInput"
+            placeholder="Type your message..."
+            maxlength="500"
+          />
+          <button id="sendButton">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="markdown.js"></script>
+    <script src="chatServices.js"></script>
+    <script src="chat.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
